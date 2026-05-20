@@ -1,4 +1,3 @@
-import re
 from scanners.regex_scanner import scan_text, Finding
 from scanners.rule_loader import Rule
 
