@@ -40,3 +40,11 @@ def test_load_rules_filters_by_language(rules_dir):
     assert len(py_rules) == 5  # all 5 rules include python
     js_rules = load_rules(rules_dir, language="javascript")
     assert len(js_rules) == 2  # CG-SEC-004 and CG-INP-002
+
+
+def test_load_rules_includes_checker_field(rules_dir):
+    rules = load_rules(rules_dir)
+    for rule in rules:
+        assert hasattr(rule, "checker")
+    regex_rule = next(r for r in rules if r.id == "CG-SEC-002")
+    assert regex_rule.checker == ""

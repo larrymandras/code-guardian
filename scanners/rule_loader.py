@@ -18,6 +18,7 @@ class Rule:
     suppress_comment: str
     message: str
     fix_hint: str
+    checker: str = ""
 
 
 def load_rules(
@@ -45,9 +46,10 @@ def load_rules(
             category=data["category"],
             languages=data["languages"],
             scanner=data["scanner"],
-            pattern=data["pattern"],
+            pattern=data.get("pattern", ""),
             suppress_comment=data["suppress_comment"],
             message=data["message"],
             fix_hint=data["fix_hint"],
+            checker=data.get("checker", ""),
         ))
     return rules
