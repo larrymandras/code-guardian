@@ -1,0 +1,11 @@
+id: CG-REL-003
+name: Unbounded Cache in Handler
+severity: MEDIUM
+category: reliability
+languages: [python]
+scanner: ast
+checker: checkers.rel003
+pattern: ""
+suppress_comment: "# cg-ok: CG-REL-003"
+message: "defaultdict or empty dict assigned to self in request handler. Memory grows without bound."
+fix_hint: "Use an LRU cache with max size, or move the cache outside the handler with TTL eviction."

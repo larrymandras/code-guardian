@@ -32,6 +32,14 @@ rules:
     languages:
       - python
     file: cg-rel-002-subprocess-no-timeout.yaml
+  - id: CG-REL-003
+    name: Unbounded Cache in Handler
+    severity: MEDIUM
+    category: reliability
+    scanner: ast
+    languages:
+      - python
+    file: cg-rel-003-unbounded-cache.yaml
   - id: CG-RES-002
     name: Unbounded Body Read
     severity: MEDIUM
