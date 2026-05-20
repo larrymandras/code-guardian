@@ -1,0 +1,11 @@
+id: CG-SEC-001
+name: Untracked Async Task
+severity: HIGH
+category: security
+languages: [python]
+scanner: ast
+checker: checkers.sec001
+pattern: ""
+suppress_comment: "# cg-ok: CG-SEC-001"
+message: "asyncio.create_task() without add_done_callback. Exceptions will be silently swallowed."
+fix_hint: "Add task.add_done_callback(handle_exception) or store the task for tracking."

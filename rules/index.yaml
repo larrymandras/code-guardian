@@ -1,4 +1,12 @@
 rules:
+  - id: CG-INP-001
+    name: Shell Injection via F-string
+    severity: CRITICAL
+    category: input
+    scanner: ast
+    languages:
+      - python
+    file: cg-inp-001-shell-injection.yaml
   - id: CG-INP-002
     name: Missing Env Crash Guard
     severity: MEDIUM
@@ -16,6 +24,14 @@ rules:
     languages:
       - python
     file: cg-res-002-unbounded-body-read.yaml
+  - id: CG-SEC-001
+    name: Untracked Async Task
+    severity: HIGH
+    category: security
+    scanner: ast
+    languages:
+      - python
+    file: cg-sec-001-untracked-tasks.yaml
   - id: CG-SEC-002
     name: PostgREST Query Injection
     severity: HIGH
@@ -24,6 +40,14 @@ rules:
     languages:
       - python
     file: cg-sec-002-postgrest-injection.yaml
+  - id: CG-SEC-003
+    name: Path Traversal via Unresolved Path
+    severity: HIGH
+    category: security
+    scanner: ast
+    languages:
+      - python
+    file: cg-sec-003-path-traversal.yaml
   - id: CG-SEC-004
     name: Wildcard CORS Origin
     severity: CRITICAL
