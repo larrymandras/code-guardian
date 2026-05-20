@@ -16,6 +16,22 @@ rules:
       - python
       - javascript
     file: cg-inp-002-env-no-crash.yaml
+  - id: CG-REL-001
+    name: Fake Success Stub
+    severity: MEDIUM
+    category: reliability
+    scanner: ast
+    languages:
+      - python
+    file: cg-rel-001-fake-success-stub.yaml
+  - id: CG-REL-002
+    name: Subprocess Without Timeout
+    severity: HIGH
+    category: reliability
+    scanner: ast
+    languages:
+      - python
+    file: cg-rel-002-subprocess-no-timeout.yaml
   - id: CG-RES-002
     name: Unbounded Body Read
     severity: MEDIUM
@@ -57,6 +73,14 @@ rules:
       - python
       - javascript
     file: cg-sec-004-wildcard-cors.yaml
+  - id: CG-SEC-005
+    name: Fail-Open Auth Guard
+    severity: CRITICAL
+    category: security
+    scanner: ast
+    languages:
+      - python
+    file: cg-sec-005-fail-open-auth.yaml
   - id: CG-SEC-006
     name: Unsanitized Filename in Path
     severity: HIGH

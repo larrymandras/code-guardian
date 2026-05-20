@@ -1,0 +1,11 @@
+id: CG-SEC-005
+name: Fail-Open Auth Guard
+severity: CRITICAL
+category: security
+languages: [python]
+scanner: ast
+checker: checkers.sec005
+pattern: ""
+suppress_comment: "# cg-ok: CG-SEC-005"
+message: "Missing auth credential causes check to be skipped (fail-open). Should deny access instead."
+fix_hint: "Replace 'if not token: return' with 'if not token: raise AuthError(...)'"
