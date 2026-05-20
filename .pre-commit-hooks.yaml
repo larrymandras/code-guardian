@@ -1,0 +1,7 @@
+- id: code-guardian
+  name: Code Guardian
+  entry: python -m code_guardian scan
+  language: python
+  types_or: [python, javascript, ts]
+  pass_filenames: true
+  require_serial: false
