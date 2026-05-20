@@ -1,0 +1,11 @@
+id: CG-REL-001
+name: Fake Success Stub
+severity: MEDIUM
+category: reliability
+languages: [python]
+scanner: ast
+checker: checkers.rel001
+pattern: ""
+suppress_comment: "# cg-ok: CG-REL-001"
+message: "Method returns fake success when dependency is None. This masks broken wiring."
+fix_hint: "Raise an error or return a failure indicator when the dependency is unavailable."
