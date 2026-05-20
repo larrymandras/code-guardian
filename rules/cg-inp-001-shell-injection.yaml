@@ -1,0 +1,11 @@
+id: CG-INP-001
+name: Shell Injection via F-string
+severity: CRITICAL
+category: input
+languages: [python]
+scanner: ast
+checker: checkers.inp001
+pattern: ""
+suppress_comment: "# cg-ok: CG-INP-001"
+message: "User input interpolated into shell command via f-string. Use subprocess with list args instead."
+fix_hint: "Replace subprocess.run(f\"cmd {arg}\") with subprocess.run([\"cmd\", arg])"
