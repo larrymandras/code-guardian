@@ -1,0 +1,10 @@
+id: CG-SEC-002
+name: PostgREST Query Injection
+severity: HIGH
+category: security
+languages: [python]
+scanner: regex
+pattern: 'query\s*=\s*f["'']'
+suppress_comment: "# cg-ok: CG-SEC-002"
+message: "Raw f-string in PostgREST query parameter. Use postgrest_filter() to URL-encode values."
+fix_hint: "Replace query=f\"...\" with query=postgrest_filter(f\"...\")"

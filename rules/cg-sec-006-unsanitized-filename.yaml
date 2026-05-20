@@ -1,0 +1,10 @@
+id: CG-SEC-006
+name: Unsanitized Filename in Path
+severity: HIGH
+category: security
+languages: [python]
+scanner: regex
+pattern: '(?:file|upload)\.filename\b'
+suppress_comment: "# cg-ok: CG-SEC-006"
+message: "User-supplied filename used directly. This enables path traversal via crafted filenames like '../../etc/passwd'."
+fix_hint: "Use secure_filename() or pathlib sanitization before constructing paths"

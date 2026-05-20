@@ -1,0 +1,10 @@
+id: CG-INP-002
+name: Missing Env Crash Guard
+severity: MEDIUM
+category: input
+languages: [python, javascript]
+scanner: regex
+pattern: '(?:os\.environ\.get\(|process\.env\.)'
+suppress_comment: "# cg-ok: CG-INP-002"
+message: "Environment variable accessed with a silent fallback. If the variable is required, missing it should crash at startup, not silently use None/undefined."
+fix_hint: "Python: use os.environ['KEY'] instead of os.environ.get('KEY'). JS: add a startup validator."

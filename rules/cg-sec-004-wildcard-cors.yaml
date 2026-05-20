@@ -1,0 +1,10 @@
+id: CG-SEC-004
+name: Wildcard CORS Origin
+severity: CRITICAL
+category: security
+languages: [python, javascript]
+scanner: regex
+pattern: '(?i)(?:cors|allow.origins?|Access.Control.Allow.Origin).*["'']\*["'']'
+suppress_comment: "# cg-ok: CG-SEC-004"
+message: "Wildcard CORS origin allows any site to make authenticated requests. Specify allowed origins explicitly."
+fix_hint: "Replace '*' with a list of specific allowed origins"

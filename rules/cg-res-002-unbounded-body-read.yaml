@@ -1,0 +1,10 @@
+id: CG-RES-002
+name: Unbounded Body Read
+severity: MEDIUM
+category: resource
+languages: [python]
+scanner: regex
+pattern: '(?:request|body|stream)\.read\(\s*\)'
+suppress_comment: "# cg-ok: CG-RES-002"
+message: "Reading request body without a size limit. A malicious client can send an arbitrarily large body and exhaust memory."
+fix_hint: "Pass a max size argument: .read(MAX_BODY_SIZE)"
