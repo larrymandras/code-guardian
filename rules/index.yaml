@@ -1,0 +1,43 @@
+rules:
+  - id: CG-INP-002
+    name: Missing Env Crash Guard
+    severity: MEDIUM
+    category: input
+    scanner: regex
+    languages:
+      - python
+      - javascript
+    file: cg-inp-002-env-no-crash.yaml
+  - id: CG-RES-002
+    name: Unbounded Body Read
+    severity: MEDIUM
+    category: resource
+    scanner: regex
+    languages:
+      - python
+    file: cg-res-002-unbounded-body-read.yaml
+  - id: CG-SEC-002
+    name: PostgREST Query Injection
+    severity: HIGH
+    category: security
+    scanner: regex
+    languages:
+      - python
+    file: cg-sec-002-postgrest-injection.yaml
+  - id: CG-SEC-004
+    name: Wildcard CORS Origin
+    severity: CRITICAL
+    category: security
+    scanner: regex
+    languages:
+      - python
+      - javascript
+    file: cg-sec-004-wildcard-cors.yaml
+  - id: CG-SEC-006
+    name: Unsanitized Filename in Path
+    severity: HIGH
+    category: security
+    scanner: regex
+    languages:
+      - python
+    file: cg-sec-006-unsanitized-filename.yaml
