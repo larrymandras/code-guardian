@@ -1,0 +1,11 @@
+id: CG-REL-002
+name: Subprocess Without Timeout
+severity: HIGH
+category: reliability
+languages: [python]
+scanner: ast
+checker: checkers.rel002
+pattern: ""
+suppress_comment: "# cg-ok: CG-REL-002"
+message: "create_subprocess_exec/shell() without asyncio.wait_for() timeout. Process may hang forever."
+fix_hint: "Wrap in asyncio.wait_for(create_subprocess_exec(...), timeout=N)"
