@@ -1,0 +1,11 @@
+id: CG-SEC-003
+name: Path Traversal via Unresolved Path
+severity: HIGH
+category: security
+languages: [python]
+scanner: ast
+checker: checkers.sec003
+pattern: ""
+suppress_comment: "# cg-ok: CG-SEC-003"
+message: "is_relative_to() called without resolve(). Symlinks and .. can bypass the check."
+fix_hint: "Call .resolve() before .is_relative_to() to canonicalize the path."
